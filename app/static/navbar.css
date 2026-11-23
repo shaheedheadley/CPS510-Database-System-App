@@ -1,0 +1,28 @@
+.navbar {
+    height: 100%;
+    width: 130px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #bfbfbf;
+    overflow-x: hidden;
+    padding-top: 10px;
+}
+
+.navbar a {
+    padding: 6px 10px 6px 10px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #000000;
+    display: block;
+}
+
+.navbar a:hover {
+    color: #ffffff;
+}
+
+.main {
+    margin-left: 130px;
+    padding: 0px 10px;
+}
