@@ -3,8 +3,11 @@ from db.models import db
 from flask import request, redirect, Blueprint
 from flask.templating import render_template
 
+# Defines branch route(s) blueprint using "branch" identifier
 branch = Blueprint('branch', __name__)
 
+# Main branch route: retrieves all records in branch table and displays branch.html
+# branch.html: displays all branch records and provides input fields for branch insertion/updating/deletion
 @branch.route("/branch")
 def branch_page():
     try:
@@ -12,9 +15,10 @@ def branch_page():
         return render_template('branch.html', branches=branches)
     
     except Exception as e:
+        # If any error occurs, render error.html and pass exception string for output on page
         return render_template('error.html', e=e)
-        # return redirect('/error')
 
+# Add branch route: retrieves input fields from branch.html, creates branch object, adds/commits to db
 @branch.route("/branch/add", methods=["POST"])
 def add_branch():
     try:
@@ -33,6 +37,8 @@ def add_branch():
     except Exception as e:
         return render_template('error.html', e=e)    
 
+# Update branch route: retrieves id + input fields from branch.html, gets existing object with id and updates
+# Note: allows for only updating individual fields 
 @branch.route("/branch/update", methods=["GET", "POST"])
 def update_branch():
     try:
@@ -60,6 +66,7 @@ def update_branch():
     except Exception as e:
         return render_template('error.html', e=e)
 
+# Delete branch route: retrieves branch through id passed from delete button on branch.html, and deletes
 @branch.route("/branch/delete/<int:id>")
 def delete_branch(id):
     try:

@@ -6,27 +6,19 @@
 #     sa.Column("book_id", sa.ForeignKey(Book.id), primary_key=True),
 # )
 
-
-from flask_sqlalchemy import SQLAlchemy
-
-from sqlalchemy import (
-    ForeignKey,
-    String,
-)
-from sqlalchemy.orm import (
-    DeclarativeBase,
-    Mapped,
-    mapped_column,
-    relationship,
-)
-
 from typing import Optional
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
+# Defines model base class
 class Base(DeclarativeBase):
     pass
 
+# Creates the database object with Base class
 db = SQLAlchemy(model_class=Base)
 
+# Defines Branch class reflective of database branch table/attributes
 class Branch(db.Model):
     __tablename__ = "branch"
 
