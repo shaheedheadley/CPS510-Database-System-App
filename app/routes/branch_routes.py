@@ -48,16 +48,16 @@ def update_branch():
         email = request.form.get("email")
         phone = request.form.get("phone")
  
-        branch = db.session.get(Branch, id)
+        b = db.session.get(Branch, id)
 
         if name != "":
-            branch.name = name
+            b.name = name
         if address != "":
-            branch.address = address
+            b.address = address
         if email != "":
-            branch.email = email
+            b.email = email
         if phone != "":
-            branch.phone = phone
+            b.phone = phone
             
         db.session.commit()
 
