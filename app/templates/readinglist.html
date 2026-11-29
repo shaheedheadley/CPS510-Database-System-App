@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Reading List</title>
+      <link rel="stylesheet" href="../static/navbar.css">
+   </head>
+   <body>
+      <div class="navbar">
+        <a href="/">home</a>
+        <br>
+        <br>
+        <a href="/branch">branch</a>
+        <a href="/libuser">lib user</a>
+        <a href="/staff">staff</a>
+        <a href="/member">member</a>
+        <a href="/publisher">publisher</a>
+        <a href="/author">author</a>
+        <a href="/book">book</a>
+        <a href="/authorworks">author works</a>
+        <a href="/publisherworks">published works</a>
+        <a href="/copy">book copy</a>
+        <a href="/loan">loan</a>
+        <a href="/hold">hold</a>
+        <a href="/readlist">reading list</a>
+        <a href="/rating">rating</a>
+      </div>
+      <div class="main">
+         <h1>Reading List</h1>
+         <h3>Insert</h3>
+         <form action="/readlist/add" method="POST">
+            <label>member_id</label>
+            <input type="number" name= "member_id" placeholder="member id..">
+            <label>book_id</label>
+            <input type="number" name="book_id" placeholder="book id..">
+            <label>add_date</label>
+            <input type="date" name="add_date" placeholder="add date..">
+            <button type="submit">Add</button>
+         </form>
+         <br>
+         <h3>Update</h3>
+         <form action="/readlist/update" method="POST">
+            <label>id</label>
+            <input type="number" name="id" placeholder="id..">
+            <label>member_id</label>
+            <input type="number" name= "member_id" placeholder="member id..">
+            <label>book_id</label>
+            <input type="number" name="book_id" placeholder="book id..">
+            <label>add_date</label>
+            <input type="date" name="add_date" placeholder="add date..">
+            <button type="submit">Update</button>
+         </form>
+         <br>
+         <h3>Records in Reading List Table:</h3>
+         <table>
+            <thead>
+               <th>id</th>
+               <th>member_id</th>
+               <th>book_id</th>
+               <th>add_date</th>
+            </thead>
+            {% for data in readlist %}
+            <tbody>
+               <td>{{data.id}}</td>
+               <td>{{data.member_id}}</td>
+               <td>{{data.book_id}}</td>
+               <td>{{data.add_date}}</td>
+               <td><a href="/readlist/delete/{{data.id}}" type="button">Delete</a></td>
+            </tbody>
+            {% endfor%}
+         </table>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Book</title>
+      <link rel="stylesheet" href="../static/navbar.css">
+   </head>
+   <body>
+      <div class="navbar">
+        <a href="/">home</a>
+        <br>
+        <br>
+        <a href="/branch">branch</a>
+        <a href="/libuser">lib user</a>
+        <a href="/staff">staff</a>
+        <a href="/member">member</a>
+        <a href="/publisher">publisher</a>
+        <a href="/author">author</a>
+        <a href="/book">book</a>
+        <a href="/authorworks">author works</a>
+        <a href="/publisherworks">published works</a>
+        <a href="/copy">book copy</a>
+        <a href="/loan">loan</a>
+        <a href="/hold">hold</a>
+        <a href="/readlist">reading list</a>
+        <a href="/rating">rating</a>
+      </div>
+      <div class="main">
+         <h1>Book</h1>
+         <h3>Insert</h3>
+         <form action="/book/add" method="POST">
+            <label>isbn</label>
+            <input type="text" name= "isbn" placeholder="isbn..">
+            <label>title</label>
+            <input type="text" name="title" placeholder="title..">
+            <label>genre</label>
+            <input type="text" name="genre" placeholder="genre..">
+            <label>pub year</label>
+            <input type="number" name="pub_year" placeholder="pub year..">
+            <label>edition</label>
+            <input type="text" name="edition" placeholder="edition..">
+            <label>language</label>
+            <input type="text" name="language" placeholder="language..">
+            <button type="submit">Add</button>
+         </form>
+         <br>
+         <h3>Update</h3>
+         <form action="/book/update" method="POST">
+            <label>id</label>
+            <input type="number" name="id" placeholder="id..">
+            <label>isbn</label>
+            <input type="text" name= "isbn" placeholder="isbn..">
+            <label>title</label>
+            <input type="text" name="title" placeholder="title..">
+            <label>genre</label>
+            <input type="text" name="genre" placeholder="genre..">
+            <label>pub year</label>
+            <input type="number" name="pub_year" placeholder="pub year..">
+            <label>edition</label>
+            <input type="text" name="edition" placeholder="edition..">
+            <label>language</label>
+            <input type="text" name="language" placeholder="language..">
+            <button type="submit">Update</button>
+         </form>
+         <br>
+         <h3>Records in Book Table:</h3>
+         <table>
+            <thead>
+               <th>id</th>
+               <th>isbn</th>
+               <th>title</th>
+               <th>genre</th>
+               <th>pub_year</th>
+               <th>edition</th>
+               <th>language</th>
+            </thead>
+            {% for data in books %}
+            <tbody>
+               <td>{{data.id}}</td>
+               <td>{{data.isbn}}</td>
+               <td>{{data.title}}</td>
+               <td>{{data.genre}}</td>
+               <td>{{data.pub_year}}</td>
+               <td>{{data.edition}}</td>
+               <td>{{data.language}}</td>
+               <td><a href="/book/delete/{{data.id}}" type="button">Delete</a></td>
+            </tbody>
+            {% endfor%}
+         </table>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Loan</title>
+      <link rel="stylesheet" href="../static/navbar.css">
+   </head>
+   <body>
+      <div class="navbar">
+        <a href="/">home</a>
+        <br>
+        <br>
+        <a href="/branch">branch</a>
+        <a href="/libuser">lib user</a>
+        <a href="/staff">staff</a>
+        <a href="/member">member</a>
+        <a href="/publisher">publisher</a>
+        <a href="/author">author</a>
+        <a href="/book">book</a>
+        <a href="/authorworks">author works</a>
+        <a href="/publisherworks">published works</a>
+        <a href="/copy">book copy</a>
+        <a href="/loan">loan</a>
+        <a href="/hold">hold</a>
+        <a href="/readlist">reading list</a>
+        <a href="/rating">rating</a>
+      </div>
+      <div class="main">
+         <h1>Loan</h1>
+         <h3>Insert</h3>
+         <form action="/loan/add" method="POST">
+            <label>member_id</label>
+            <input type="number" name= "member_id" placeholder="member id..">
+            <label>copy_id</label>
+            <input type="number" name="copy_id" placeholder="copy id..">
+            <label>loan_date</label>
+            <input type="date" name="loan_date" placeholder="loan date..">
+            <label>due_date</label>
+            <input type="date" name="due_date" placeholder="due date..">
+            <label>return date</label>
+            <input type="date" name="return_date" placeholder="return date..">
+            <button type="submit">Add</button>
+         </form>
+         <br>
+         <h3>Update</h3>
+         <form action="/loan/update" method="POST">
+            <label>id</label>
+            <input type="number" name="id" placeholder="id..">
+            <label>member_id</label>
+            <input type="number" name= "member_id" placeholder="member id..">
+            <label>copy_id</label>
+            <input type="number" name="copy_id" placeholder="copy id..">
+            <label>loan_date</label>
+            <input type="date" name="loan_date" placeholder="loan date..">
+            <label>due_date</label>
+            <input type="date" name="due_date" placeholder="due date..">
+            <label>return date</label>
+            <input type="date" name="return_date" placeholder="return date..">
+            <button type="submit">Update</button>
+         </form>
+         <br>
+         <h3>Records in Loan Table:</h3>
+         <table>
+            <thead>
+               <th>id</th>
+               <th>member_id</th>
+               <th>copy_id</th>
+               <th>loan_date</th>
+               <th>due_date</th>
+               <th>return_date</th>
+            </thead>
+            {% for data in loans %}
+            <tbody>
+               <td>{{data.id}}</td>
+               <td>{{data.member_id}}</td>
+               <td>{{data.copy_id}}</td>
+               <td>{{data.loan_date}}</td>
+               <td>{{data.due_date}}</td>
+               <td>{{data.return_date}}</td>
+               <td><a href="/loan/delete/{{data.id}}" type="button">Delete</a></td>
+            </tbody>
+            {% endfor%}
+         </table>
+      </div>
+   </body>
+</html>

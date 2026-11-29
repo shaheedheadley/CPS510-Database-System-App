@@ -34,24 +34,6 @@ def add_member():
     except Exception as e:
         return render_template('error.html', e=e)    
 
-# Update member route: retrieves account_id from member.html, gets existing object with account_id and updates
-@member.route("/member/update", methods=["GET", "POST"])
-def update_member():
-    try:
-        account_id = request.form.get("account_id")
- 
-        s = db.session.get(Member, account_id)
-
-        if account_id != "":
-            s.account_id = account_id
-            
-        db.session.commit()
-
-        return redirect('/member')
-    
-    except Exception as e:
-        return render_template('error.html', e=e)
-
 # Delete member route: retrieves member through account_id passed from delete button on member.html, and deletes
 @member.route("/member/delete/<int:account_id>")
 def delete_member(account_id):

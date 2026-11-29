@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Publisher Works</title>
+      <link rel="stylesheet" href="../static/navbar.css">
+   </head>
+   <body>
+      <div class="navbar">
+        <a href="/">home</a>
+        <br>
+        <br>
+        <a href="/branch">branch</a>
+        <a href="/libuser">lib user</a>
+        <a href="/staff">staff</a>
+        <a href="/member">member</a>
+        <a href="/publisher">publisher</a>
+        <a href="/author">author</a>
+        <a href="/book">book</a>
+        <a href="/authorworks">author works</a>
+        <a href="/publisherworks">published works</a>
+        <a href="/copy">book copy</a>
+        <a href="/loan">loan</a>
+        <a href="/hold">hold</a>
+        <a href="/readlist">reading list</a>
+        <a href="/rating">rating</a>
+      </div>
+      <div class="main">
+         <h1>Publisher Works</h1>
+         <h3>Insert</h3>
+         <form action="/publisherworks/add" method="POST">
+            <label>publisher_id</label>
+            <input type="number" name="publisher_id" placeholder="publisher id..">
+            <label>book_id</label>
+            <input type="number" name= "book_id" placeholder="book id..">
+            <button type="submit">Add</button>
+         </form>
+         <h3>Records in Publisher Works Table:</h3>
+         <table>
+            <thead>
+               <th>publisher_id</th>
+               <th>book_id</th>
+            </thead>
+            {% for data in publisherworks %}
+            <tbody>
+               <td>{{data.publisher_id}}</td>
+               <td>{{data.book_id}}</td>
+               <td><a href="/publisherworks/delete/{{data.publisher_id}}/{{data.book_id}}" type="button">Delete</a></td>
+            </tbody>
+            {% endfor%}
+         </table>
+      </div>
+   </body>
+</html>

@@ -34,24 +34,6 @@ def add_staff():
     except Exception as e:
         return render_template('error.html', e=e)    
 
-# Update staff route: retrieves account_id from staff.html, gets existing object with account_id and updates
-@staff.route("/staff/update", methods=["GET", "POST"])
-def update_staff():
-    try:
-        account_id = request.form.get("account_id")
- 
-        s = db.session.get(Staff, account_id)
-
-        if account_id != "":
-            s.account_id = account_id
-            
-        db.session.commit()
-
-        return redirect('/staff')
-    
-    except Exception as e:
-        return render_template('error.html', e=e)
-
 # Delete staff route: retrieves staff through account_id passed from delete button on staff.html, and deletes
 @staff.route("/staff/delete/<int:account_id>")
 def delete_staff(account_id):

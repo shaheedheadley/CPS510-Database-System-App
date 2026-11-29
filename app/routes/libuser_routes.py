@@ -29,18 +29,14 @@ def add_libuser():
         email = request.form.get("email")
         password = request.form.get("password")
         phone = request.form.get("phone")
-
-        # Parsing date in form "YYYY-MM-DD" to python date format for lib_user model
         reg_date = request.form.get("reg_date")
-        fixed_reg_date = date.fromisoformat(reg_date)
-        
         branch_id = request.form.get("branch_id")
 
         print(reg_date)
 
-        if first_name != None and last_name != None and email != None and password != None and fixed_reg_date != None:
+        if first_name != None and last_name != None and email != None and password != None and reg_date != None:
             lu = Lib_user(first_name=first_name, last_name=last_name, email=email, password=password, 
-                          phone=phone, reg_date=fixed_reg_date, branch_id=branch_id)
+                          phone=phone, reg_date=date.fromisoformat(reg_date), branch_id=branch_id)
             db.session.add(lu)
             db.session.commit()
 
@@ -70,9 +66,7 @@ def update_libuser():
         if email != "": lu.email = email
         if password != "": lu.password = password
         if phone != "": lu.phone = phone
-        if reg_date != "": 
-            fixed_reg_date = date.fromisoformat(reg_date)
-            lu.reg_date = fixed_reg_date
+        if reg_date != "": lu.reg_date = date.fromisoformat(reg_date)
         if branch_id != "": lu.branch_id = branch_id
             
         db.session.commit()

@@ -9,38 +9,30 @@
         <a href="/">home</a>
         <br>
         <br>
-        <a href="branch">branch</a>
-        <a href="libuser">lib user</a>
-        <a href="staff">staff</a>
-        <a href="member">member</a>
-        <a href="publisher">publisher</a>
-        <a href="author">author</a>
-        <a href="book">book</a>
-        <a href="authorworks">author works</a>
-        <a href="pubworks">published works</a>
-        <a href="copy">book copy</a>
-        <a href="loan">loan</a>
-        <a href="hold">hold</a>
-        <a href="readlist">reading list</a>
-        <a href="rating">rating</a>
+        <a href="/branch">branch</a>
+        <a href="/libuser">lib user</a>
+        <a href="/staff">staff</a>
+        <a href="/member">member</a>
+        <a href="/publisher">publisher</a>
+        <a href="/author">author</a>
+        <a href="/book">book</a>
+        <a href="/authorworks">author works</a>
+        <a href="/publisherworks">published works</a>
+        <a href="/copy">book copy</a>
+        <a href="/loan">loan</a>
+        <a href="/hold">hold</a>
+        <a href="/readlist">reading list</a>
+        <a href="/rating">rating</a>
       </div>
       <div class="main">
          <h1>Member</h1>
          <h3>Insert</h3>
          <form action="/member/add" method="POST">
             <label>account id</label>
-            <input type="text" name= "account_id" placeholder="account id...">
+            <input type="number" name= "account_id" placeholder="account id..">
             <button type="submit">Add</button>
          </form>
-         <br>
-         <h3>Update</h3>
-         <form action="/member/update" method="POST">
-            <label>account_id</label>
-            <input type="number" name="account_id" placeholder="account id...">
-            <button type="submit">Update</button>
-         </form>
-         <br>
-         <h3>Records in member Table:</h3>
+         <h3>Records in Member Table:</h3>
          <table>
             <thead>
                <th>account_id</th>

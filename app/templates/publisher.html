@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Publisher</title>
+      <link rel="stylesheet" href="../static/navbar.css">
+   </head>
+   <body>
+      <div class="navbar">
+        <a href="/">home</a>
+        <br>
+        <br>
+        <a href="/branch">branch</a>
+        <a href="/libuser">lib user</a>
+        <a href="/staff">staff</a>
+        <a href="/member">member</a>
+        <a href="/publisher">publisher</a>
+        <a href="/author">author</a>
+        <a href="/book">book</a>
+        <a href="/authorworks">author works</a>
+        <a href="/publisherworks">published works</a>
+        <a href="/copy">book copy</a>
+        <a href="/loan">loan</a>
+        <a href="/hold">hold</a>
+        <a href="/readlist">reading list</a>
+        <a href="/rating">rating</a>
+      </div>
+      <div class="main">
+         <h1>Publisher</h1>
+         <h3>Insert</h3>
+         <form action="/publisher/add" method="POST">
+            <label>name</label>
+            <input type="text" name= "name" placeholder="name..">
+            <label>email</label>
+            <input type="text" name="email" placeholder="email..">
+            <label>phone</label>
+            <input type="text" name="phone" placeholder="phone..">
+            <button type="submit">Add</button>
+         </form>
+         <br>
+         <h3>Update</h3>
+         <form action="/publisher/update" method="POST">
+            <label>id</label>
+            <input type="number" name="id" placeholder="id..">
+            <label>name</label>
+            <input type="text" name= "name" placeholder="name..">
+            <label>email</label>
+            <input type="text" name="email" placeholder="email..">
+            <label>phone</label>
+            <input type="text" name="phone" placeholder="phone..">
+            <button type="submit">Update</button>
+         </form>
+         <br>
+         <h3>Records in Publisher Table:</h3>
+         <table>
+            <thead>
+               <th>id</th>
+               <th>name</th>
+               <th>email</th>
+               <th>phone</th>
+            </thead>
+            {% for data in publishers %}
+            <tbody>
+               <td>{{data.id}}</td>
+               <td>{{data.name}}</td>
+               <td>{{data.email}}</td>
+               <td>{{data.phone}}</td>
+               <td><a href="/publisher/delete/{{data.id}}" type="button">Delete</a></td>
+            </tbody>
+            {% endfor%}
+         </table>
+      </div>
+   </body>
+</html>
